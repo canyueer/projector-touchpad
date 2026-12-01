@@ -1,0 +1,10 @@
+<resources>
+    <string name="service_description">在你开启控制并配对后，显示指针、模拟触摸，并使用应用提供的焦点操作。</string>
+    <style name="AppTheme" parent="android:style/Theme.Material.NoActionBar">
+        <item name="android:fontFamily">sans</item>
+        <item name="android:windowBackground">#101419</item>
+        <item name="android:statusBarColor">#101419</item>
+        <item name="android:navigationBarColor">#101419</item>
+        <item name="android:colorAccent">#8BE3CD</item>
+    </style>
+</resources>

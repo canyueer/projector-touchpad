@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>投影触控板操作自测</title>
+<style>
+  * { box-sizing: border-box }
+  body { margin: 0; padding: 18px 24px; background: #101419; color: #eef6f7; font: 17px/1.45 sans-serif }
+  h1 { margin: 0; color: #8be3cd; font-size: 28px }
+  p { margin: 8px 0 12px }
+  button { min-height: 46px; color: #eef6f7; background: #293b3c; border: 2px solid #617779; border-radius: 8px; font: inherit; padding: 0 16px }
+  button:focus { outline: 3px solid #8be3cd }
+  #position { width: 65%; min-height: 44px; accent-color: #8be3cd; vertical-align: middle; touch-action: none }
+  #viewport { height: 140px; width: 75%; overflow: auto; border: 2px solid #617779; margin-top: 8px }
+  #grid { width: 170%; height: 360px; padding: 26px; background: repeating-linear-gradient(135deg,#224540,#224540 24px,#152e2b 24px,#152e2b 48px) }
+  #events, #offset, output { color: #8be3cd }
+  #text-test { width: 65%; min-height: 46px; padding: 6px 10px; color: #eef6f7; background: #293b3c; border: 1px solid #617779; font: inherit }
+</style>
+<h1>操作自测</h1>
+<p>移动指针试点按钮。用拖动模式操作滑块，拖动时观察按下和松开次数。</p>
+<button id="click">点我</button>
+<button id="another">第二个焦点</button>
+<output id="clicked">单击 0 · 双击 0 · 长按 0</output>
+<p><label for="position">滑块</label> <input id="position" type="range" min="0" max="100" value="50"> <output id="value">50</output></p>
+<p id="events">按下 0 · 移动 0 · 松开 0 · 取消 0</p>
+<div id="viewport"><div id="grid">将指针放在条纹区，再试上下和左右滚动。</div></div>
+<output id="offset">横向 0 · 纵向 0</output>
+<p><label for="text-test">键盘测试</label> <input id="text-test" placeholder="先点输入框，再在手机上输入"></p>
+<script>
+  var find = function (id) { return document.getElementById(id); };
+  var slider = find('position'), viewport = find('viewport'), clicks = 0, doubles = 0, holds = 0, downAt = 0;
+  var downs = 0, moves = 0, ups = 0, cancels = 0;
+  function track() {
+    find('events').textContent = '按下 ' + downs + ' · 移动 ' + moves + ' · 松开 ' + ups + ' · 取消 ' + cancels;
+  }
+  function clickTrack() {
+    find('clicked').textContent = '单击 ' + clicks + ' · 双击 ' + doubles + ' · 长按 ' + holds;
+  }
+  [find('click'), find('another')].forEach(function (button) {
+    button.addEventListener('click', function () { clicks++; clickTrack(); });
+    button.addEventListener('dblclick', function () { doubles++; clickTrack(); });
+    button.addEventListener('touchstart', function () { downAt = Date.now(); });
+    button.addEventListener('touchend', function () { if (Date.now() - downAt >= 500) holds++; clickTrack(); });
+    button.addEventListener('contextmenu', function (event) { event.preventDefault(); });
+  });
+  slider.addEventListener('touchstart', function () { downs++; track(); });
+  slider.addEventListener('touchmove', function () { moves++; track(); });
+  slider.addEventListener('touchend', function () { ups++; track(); });
+  slider.addEventListener('touchcancel', function () { cancels++; track(); });
+  slider.addEventListener('input', function () { find('value').value = slider.value; });
+  viewport.addEventListener('scroll', function () {
+    find('offset').value = '横向 ' + viewport.scrollLeft + ' · 纵向 ' + viewport.scrollTop;
+  });
+</script>
+</html>

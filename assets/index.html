@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101419">
+  <title>投影触控板</title>
+  <link rel="stylesheet" href="/style.css">
+  <script defer src="/app.js"></script>
+</head>
+<body>
+<main>
+  <header>
+    <div>
+      <p class="eyebrow">局域网遥控</p>
+      <h1>投影触控板</h1>
+    </div>
+    <div id="connection" role="status" data-state="offline">未连接</div>
+  </header>
+  <section id="pairing" class="card">
+    <form id="pair-form">
+      <label for="code">输入投影显示的 8 位配对码</label>
+      <input id="code" type="text" inputmode="numeric" pattern="[0-9]{8}" maxlength="8"
+             autocomplete="off" placeholder="8 位数字" required>
+      <label class="remember"><input id="remember" type="checkbox" checked> 记住这台手机</label>
+      <button class="primary" id="pair" type="submit">连接投影</button>
+    </form>
+    <p id="pair-help" class="note" role="status">手机和投影需在同一局域网。</p>
+  </section>
+  <section id="remote" hidden inert>
+    <div class="input-toolbar">
+      <button id="precision" aria-pressed="false">精细模式</button>
+      <button id="keyboard-open">手机键盘</button>
+    </div>
+    <section id="keyboard" class="card" hidden aria-label="手机键盘">
+      <div class="keyboard-heading">
+        <label for="draft">在这里输入文字</label>
+        <button id="keyboard-done" type="button">完成</button>
+      </div>
+      <textarea id="draft" rows="3" maxlength="800" autocomplete="off" placeholder="文字会同步到投影输入框"></textarea>
+      <p id="keyboard-help" class="note" role="status"></p>
+      <p class="note">开始输入后，手机文字会替换投影输入框里的内容。</p>
+    </section>
+    <div class="work-area" id="work-area">
+      <section class="pad-panel" aria-label="指针控制">
+        <div class="pad-row">
+          <div id="pad" aria-label="触控区">
+            <span class="target" aria-hidden="true">+</span>
+            <div class="pad-hint"><b id="mode-hint">触控区</b><span id="mode-help">滑动移动 · 轻点单击</span></div>
+          </div>
+          <div id="scroll" aria-label="滚动区">
+            <span aria-hidden="true">↑</span><b>滚动</b><span aria-hidden="true">↓</span>
+          </div>
+        </div>
+        <div class="click-row">
+          <button data-command="tap">单击</button>
+          <button data-command="double">双击</button>
+          <button data-command="long">长按</button>
+          <button id="drag" aria-pressed="false">按住拖动</button>
+        </div>
+        <div class="drag-options" id="drag-options" hidden>
+          <button id="drag-lock" aria-pressed="false">连续拖动</button>
+        </div>
+        <p id="notice" class="note" role="status"></p>
+      </section>
+      <section class="keys card" aria-label="导航与滚动">
+        <div class="nav-row">
+          <button data-command="back">返回</button>
+          <button data-command="home">主页</button>
+        </div>
+        <div class="directions" aria-label="方向键">
+          <button class="north" data-command="above" aria-label="上">↑</button>
+          <button class="west" data-command="left" aria-label="左">←</button>
+          <button class="center" data-command="ok">确认</button>
+          <button class="east" data-command="right" aria-label="右">→</button>
+          <button class="south" data-command="below" aria-label="下">↓</button>
+        </div>
+        <div class="scroll-buttons" aria-label="滚动按钮">
+          <button data-command="s -60 0" aria-label="向左滚动">左滚</button>
+          <button data-command="s 0 -60" aria-label="向上滚动">上滚</button>
+          <button data-command="s 0 60" aria-label="向下滚动">下滚</button>
+          <button data-command="s 60 0" aria-label="向右滚动">右滚</button>
+        </div>
+      </section>
+    </div>
+    <section class="preferences">
+      <label for="speed">指针灵敏度 <output id="speed-value" for="speed">1.8×</output></label>
+      <input id="speed" type="range" min="0.5" max="5" step="0.1" value="1.8">
+      <button id="reconnect" hidden>重新连接</button>
+    </section>
+  </section>
+</main>
+</body>
+</html>

@@ -1,0 +1,14 @@
+/dist/
+/build/
+/local.properties
+/.idea/
+/.vscode/
+/.gradle/
+.env
+.env.*
+*.jks
+*.keystore
+*.p12
+*.pfx
+*.apk
+*.log
